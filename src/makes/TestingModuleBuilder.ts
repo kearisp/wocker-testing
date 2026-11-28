@@ -7,10 +7,15 @@ import {
     ProviderType,
     DynamicModule,
     ProcessService,
+    STDIN_KEY,
+    STDOUT_KEY,
+    STDERR_KEY,
     Type,
     ModuleMetadata
 } from "@wocker/core";
 import {ProcessMockService} from "../services";
+import {MockReadStream} from "./MockReadStream";
+import {MockWriteStream} from "./MockWriteStream";
 
 
 export class TestingModuleBuilder {
@@ -23,8 +28,10 @@ export class TestingModuleBuilder {
         this.overrideProviders = new Map();
         this.overrideModules = new Map();
 
-        this.overrideProvider(ProcessService)
-            .useProvider(ProcessMockService);
+        this.overrideProvider(ProcessService).useProvider(ProcessMockService)
+            .overrideProvider(STDIN_KEY).useValue(new MockReadStream())
+            .overrideProvider(STDOUT_KEY).useValue(new MockWriteStream())
+            .overrideProvider(STDERR_KEY).useValue(new MockWriteStream());
     }
 
     protected createModule(metadata: ModuleMetadata) {

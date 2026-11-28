@@ -1,7 +1,7 @@
 {
     "name": "@wocker/testing",
     "type": "commonjs",
-    "version": "1.0.10",
+    "version": "1.0.11",
     "author": "Kris Papercut <krispcut@gmail.com>",
     "description": "Docker workspace for web projects (testing)",
     "license": "MIT",
@@ -30,12 +30,12 @@
         "make-coverage-badge": "make-coverage-badge"
     },
     "peerDependencies": {
-        "@wocker/core": "^1.0.30"
+        "@wocker/core": "^1.1.10"
     },
     "devDependencies": {
         "@types/jest": "^30.0.0",
         "@types/node": "^24.12.2",
-        "@wocker/core": "^1.0.32",
+        "@wocker/core": "^1.1.10",
         "jest": "^30.1.3",
         "make-coverage-badge": "^1.2.0",
         "memfs": "^4.17.2",

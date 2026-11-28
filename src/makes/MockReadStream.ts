@@ -54,7 +54,15 @@ export class MockReadStream extends Duplex implements NodeJS.ReadStream {
         throw new Error("Method not implemented.");
     }
 
-    setKeepAlive(enable?: boolean, initialDelay?: number): this {
+    setKeepAlive(enable?: unknown, initialDelay?: number, interval?: number, count?: number): this {
+        throw new Error("Method not implemented.");
+    }
+
+    getTypeOfService(): number {
+        throw new Error("Method not implemented.");
+    }
+
+    setTypeOfService(tos: number): this {
         throw new Error("Method not implemented.");
     }
 

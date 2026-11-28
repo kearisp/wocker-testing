@@ -52,7 +52,15 @@ export class MockWriteStream extends PassThrough implements NodeJS.WriteStream {
         throw new Error("Method not implemented.");
     }
 
-    public setKeepAlive(enable?: boolean, initialDelay?: number): this {
+    public setKeepAlive(enable?: unknown, initialDelay?: number, interval?: number, count?: number): this {
+        throw new Error("Method not implemented.");
+    }
+
+    public getTypeOfService(): number {
+        throw new Error("Method not implemented.");
+    }
+
+    public setTypeOfService(tos: number): this {
         throw new Error("Method not implemented.");
     }
 
