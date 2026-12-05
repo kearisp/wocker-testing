@@ -1,7 +1,11 @@
 import {
     Injectable,
     Inject,
+    Optional,
     ProcessService,
+    StdinService,
+    StdoutService,
+    StderrService,
     FileSystemDriver,
     WOCKER_DATA_DIR_KEY,
     FILE_SYSTEM_DRIVER_KEY
@@ -16,22 +20,22 @@ export class ProcessMockService extends ProcessService {
     protected _pwd: string;
     protected _uid: string | undefined = "1000";
     protected _gid: string | undefined = "1000";
-    protected _stdin: MockReadStream;
-    protected _stdout: MockWriteStream;
-    protected _stderr: MockWriteStream;
 
     public constructor(
         @Inject(WOCKER_DATA_DIR_KEY)
         dataDir: string,
         @Inject(FILE_SYSTEM_DRIVER_KEY)
-        protected readonly driver: FileSystemDriver
+        protected readonly driver: FileSystemDriver,
+        @Optional()
+        stdinService: StdinService = new StdinService(new MockReadStream()),
+        @Optional()
+        stdoutService: StdoutService = new StdoutService(new MockWriteStream()),
+        @Optional()
+        stderrService: StderrService = new StdoutService(new MockWriteStream())
     ) {
-        super();
+        super(stdinService, stdoutService, stderrService);
 
         this._pwd = dataDir;
-        this._stdin = new MockReadStream();
-        this._stdout = new MockWriteStream();
-        this._stderr = new MockWriteStream();
     }
 
     public get UID(): string | undefined {
@@ -42,16 +46,16 @@ export class ProcessMockService extends ProcessService {
         return this._gid;
     }
 
-    public get stdin() {
-        return this._stdin;
+    public get stdin(): MockReadStream {
+        return this.stdinService.stream as MockReadStream;
     }
 
-    public get stdout() {
-        return this._stdout;
+    public get stdout(): MockWriteStream {
+        return this.stdoutService.stream as MockWriteStream;
     }
 
-    public get stderr() {
-        return this._stderr;
+    public get stderr(): MockWriteStream {
+        return this.stderrService.stream as MockWriteStream;
     }
 
     public pwd(path: string = ""): string {
@@ -64,9 +68,5 @@ export class ProcessMockService extends ProcessService {
         }
 
         this._pwd = path;
-    }
-
-    public write(chunk: string | Buffer): boolean {
-        return this.stdout.write(chunk);
     }
 }
